@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "window": 8192,
+    "input_with_margin": 7056,
+    "max_reply": 624,
+    "requested_reply": 1900,
+    "window_shortfall": 1276,
+    "output_cap_shortfall": 364
+  },
+  "details": {
+    "parts": [
+      {
+        "id": "system",
+        "tokens": 600
+      },
+      {
+        "id": "history",
+        "tokens": 6200
+      }
+    ],
+    "overhead": 128,
+    "margin": 128,
+    "reasoning_reserve": 512,
+    "available_generation": 1136,
+    "output_cap": 2048
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "window": 8192,
+  "output_cap": 2048,
+  "overhead": 128,
+  "margin": 128,
+  "reasoning_reserve": 256,
+  "reply_request": 1200,
+  "input_parts": [
+    {
+      "id": "system",
+      "tokens": 600
+    },
+    {
+      "id": "history",
+      "tokens": 3600
+    }
+  ]
+}
