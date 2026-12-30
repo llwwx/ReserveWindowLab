@@ -74,7 +74,7 @@ reservewindowlab examples/flagged.json
 
 ## 工作原理
 
-window 和 output_cap 分别约束总量与输出。累加 input_parts、overhead 与 margin，再扣除 reasoning_reserve，核对 reply_request。
+上下文窗口同时容纳输入和生成词元。先从窗口中扣除各段输入、协议开销与安全余量，再取剩余空间和输出上限的较小值。扣除推理预留后，得到可供回复使用的词元数。
 
 ## 集成示例
 
@@ -119,7 +119,7 @@ reservewindowlab examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`window` 与 `output_cap` 为正整数。`overhead`、`margin`、`reasoning_reserve` 与 `reply_request` 为非负整数。`input_parts` 的每项需要唯一的 `id` 和非负整数 `tokens`。推理预留和回复请求合计不得超过 `output_cap`。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -162,7 +162,7 @@ reservewindowlab [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-词元数由调用方提供，具体服务的隐藏开销需另计。
+词元数由调用方提供。具体服务的计数差异与隐藏开销需单独计入。工具不负责分词或计价。
 
 ## 开发验证
 
