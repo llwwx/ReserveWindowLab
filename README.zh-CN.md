@@ -1,26 +1,29 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="ReserveWindowLab · 上下文窗口、输出上限与推理/答复预算交互计算" width="100%">
-
-**试算移除哪些上下文片段，才能保留所需回复长度。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/ReserveWindowLab/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+<img src="assets/banner.zh-CN.svg" alt="ReserveWindowLab · 给完整回复留够空间" width="100%">
 
-</div>
+**对照上下文和输出上限核算输入、推理与回复词元，预览按指定顺序移除哪些可选输入块。**
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+[交互演示](#交互演示) · [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 总窗口为 4,096 个词元，还差 640 个。最旧片段占 800 个，试算只移除它就能保留系统消息和近期历史。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python reservewindowlab.py examples/trimming.json --json
 ```
 
 [输入](examples/trimming.json) → [完整报告](examples/trimming.report.json)，`REVIEW`，退出码 `1`。
+
+<img src="assets/concept.zh-CN.svg" alt="预留 1,024 个回复词元时还差 640 个。移除 800 个词元的 old 块，窗口还剩 160 个词元。" width="100%">
+
+> 两个限制都要核对。删减输入能释放上下文空间，推理和回复仍须符合输出上限。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 报告中的 `summary`
 
@@ -36,13 +39,21 @@ python reservewindowlab.py examples/trimming.json --json
 }
 ```
 
+</details>
+
 ## 怎样判断裁剪是否可行
 
 在 `trim_order` 中按重要性从低到高列出可移除的 `input_parts` 编号。未列出的片段保留。试算跳过零长度片段，窗口足够即停止。重复或未知编号会触发输入错误。`details.trim_plan` 中的 `drop_ids` 列出建议移除的片段，同时给出释放量和剩余窗口缺口。
 
 原请求仍返回 REVIEW，`fits_after_trim` 仅表示试算结果。若推理预留与回复之和已超出 `output_cap`，删输入也无效，因此建议移除列表为空。工具不会修改消息，也不负责分词计数。
 
-在本地打开[交互示例](demo/index.html)，选择 **Trimming** 即可修改输入并重算。
+## 交互演示
+
+在本地打开 [demo/index.html](demo/index.html)，点击右上角的 **简体中文**。页面默认载入 **删减预览** 样例。
+
+点击 **采用最大回复量**，回复请求就会从 1,024 降到 384 个词元，原输入全部保留。再次选择 **删减预览** 即可对照原方案。
+
+<img src="assets/browser.png" alt="分别核对上下文和输出两项词元限制。" width="100%">
 
 ## 为什么用 ReserveWindowLab
 
@@ -50,11 +61,13 @@ python reservewindowlab.py examples/trimming.json --json
 - 推理预留挤占答复空间。
 - 输出上限先于上下文限制生效。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · window_shortfall" width="100%">
+## 工作原理
+
+上下文窗口同时容纳输入和生成词元。先从窗口中扣除各段输入、协议开销与安全余量，再取剩余空间和输出上限的较小值。扣除推理预留后，得到可供回复使用的词元数。
 
 ## 快速开始
 
-下载仓库后，在浏览器中打开 [demo/index.html](demo/index.html)，可选择内置样例或直接修改输入。
+也可以打开 [demo/index.html](demo/index.html)，切换到中文后任选三组样例之一，或编辑 JSON 并点击 **重新分析**。
 
 在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。
 
@@ -70,11 +83,7 @@ reservewindowlab examples/clean.json --json
 reservewindowlab examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="ReserveWindowLab 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-上下文窗口同时容纳输入和生成词元。先从窗口中扣除各段输入、协议开销与安全余量，再取剩余空间和输出上限的较小值。扣除推理预留后，得到可供回复使用的词元数。
+<img src="assets/demo.zh-CN.svg" alt="ReserveWindowLab 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -165,6 +174,8 @@ reservewindowlab [-h] [--version] [--json] input
 词元数由调用方提供。具体服务的计数差异与隐藏开销需单独计入。工具不负责分词或计价。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

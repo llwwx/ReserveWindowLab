@@ -1,27 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>ReserveWindowLab · 上下文窗口、输出上限与推理/答复预算交互计算</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ffb889" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ffb889" text-anchor="start">提示词与上下文</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">ReserveWindowLab</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">上下文窗口、输出上限与推理/答复预算交互计算</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ffb889"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">window_shortfall</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1276</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">ReserveWindowLab</title>
+<desc id="desc">给完整回复留够空间</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#1b242b" stroke="none" stroke-width="1" />
+<g transform="translate(937 170) rotate(-9) scale(1)">
+<rect x="-183.00" y="-126.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-129.00" y="-126.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-75.00" y="-126.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-21.00" y="-126.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="33.00" y="-126.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="87.00" y="-126.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="141.00" y="-126.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-183.00" y="-72.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-129.00" y="-72.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-75.00" y="-72.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-21.00" y="-72.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="33.00" y="-72.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="87.00" y="-72.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="141.00" y="-72.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-183.00" y="-18.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-129.00" y="-18.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-75.00" y="-18.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-21.00" y="-18.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="33.00" y="-18.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="87.00" y="-18.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="141.00" y="-18.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-183.00" y="36.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-129.00" y="36.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-75.00" y="36.00" width="45.00" height="45.00" rx="7" fill="#a3c8fe" stroke="#a3c8fe" stroke-width="2.4" />
+<rect x="-21.00" y="36.00" width="45.00" height="45.00" rx="7" fill="#c7e975" stroke="#c7e975" stroke-width="2.4" />
+<rect x="33.00" y="36.00" width="45.00" height="45.00" rx="7" fill="#c7e975" stroke="#c7e975" stroke-width="2.4" />
+<rect x="87.00" y="36.00" width="45.00" height="45.00" rx="7" fill="#c7e975" stroke="#c7e975" stroke-width="2.4" />
+<rect x="141.00" y="36.00" width="45.00" height="45.00" rx="7" fill="#c7e975" stroke="#c7e975" stroke-width="2.4" />
+<rect x="-183.00" y="90.00" width="45.00" height="45.00" rx="7" fill="#c7e975" stroke="#c7e975" stroke-width="2.4" />
+<rect x="-129.00" y="90.00" width="45.00" height="45.00" rx="7" fill="#c7e975" stroke="#c7e975" stroke-width="2.4" />
+<rect x="-75.00" y="90.00" width="45.00" height="45.00" rx="7" fill="#c7e975" stroke="#c7e975" stroke-width="2.4" />
+<rect x="-21.00" y="90.00" width="45.00" height="45.00" rx="7" fill="none" stroke="#ff9d68" stroke-width="2.4" />
+<path d="M-7.00 112.00 L9.00 112.00" fill="none" stroke="#ff9d68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1.00 104.00 L1.00 120.00" fill="none" stroke="#ff9d68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="33.00" y="90.00" width="45.00" height="45.00" rx="7" fill="none" stroke="#ff9d68" stroke-width="2.4" />
+<path d="M47.00 112.00 L63.00 112.00" fill="none" stroke="#ff9d68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M55.00 104.00 L55.00 120.00" fill="none" stroke="#ff9d68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="87.00" y="90.00" width="45.00" height="45.00" rx="7" fill="none" stroke="#ff9d68" stroke-width="2.4" />
+<path d="M101.00 112.00 L117.00 112.00" fill="none" stroke="#ff9d68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M109.00 104.00 L109.00 120.00" fill="none" stroke="#ff9d68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="141.00" y="90.00" width="45.00" height="45.00" rx="7" fill="none" stroke="#ff9d68" stroke-width="2.4" />
+<path d="M155.00 112.00 L171.00 112.00" fill="none" stroke="#ff9d68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M163.00 104.00 L163.00 120.00" fill="none" stroke="#ff9d68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="52.0" y="62.0" fill="#c7e975" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >上下文限制  /  词元预算</text>
+<text x="45.0" y="172.0" fill="#f5f0e3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="64.84" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >ReserveWindowLab</text>
+<text x="45.0" y="231.0" fill="#f5f0e3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="35.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >给完整回复留够空间</text>
+<text x="53.0" y="303.0" fill="#ff9d68" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >4096    /    1024    /    −640</text>
 </svg>

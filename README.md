@@ -1,26 +1,29 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="ReserveWindowLab · Know whether a requested reply fits before starting streaming." width="100%">
-
-**Find which context blocks could be dropped to fit a requested reply.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ReserveWindowLab/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+<img src="assets/banner.svg" alt="ReserveWindowLab · Make room for a full reply" width="100%">
 
-</div>
+**Budget input, reasoning and reply tokens against context and output limits, then preview which optional blocks to trim first.**
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+[Interactive demo](#interactive-demo) · [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 A 4,096-token request is short by 640 tokens. Mark the oldest 800-token block as expendable. Dropping it leaves the system message and recent history intact.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python reservewindowlab.py examples/trimming.json --json
 ```
 
 [Input](examples/trimming.json) → [Full report](examples/trimming.report.json) · `REVIEW` · exit `1`.
+
+<img src="assets/concept.svg" alt="A 1,024-token reply is short by 640 tokens. Dropping the 800-token old block leaves 160 tokens free in the window." width="100%">
+
+> Check both limits. Dropping input can relieve the context window, but the output cap still applies to reasoning and the reply.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Reported `summary`
 
@@ -36,13 +39,21 @@ Reported `summary`
 }
 ```
 
+</details>
+
 ## Reading the proposed trim
 
 List removable `input_parts` IDs in `trim_order`, least important first. Unlisted parts stay protected. The plan skips zero-length blocks and stops when the window fits. Duplicate or unknown IDs are input errors. `details.trim_plan` shows the proposed `drop_ids`, freed tokens and any residual window shortfall.
 
 The original request still returns REVIEW. `fits_after_trim` is a simulation. If reasoning plus reply already exceeds `output_cap`, no input removal can fix it, so the drop list stays empty. The tool never edits a message or counts tokens itself.
 
-Open the [interactive demo](demo/index.html) locally and select **Trimming** to edit and rerun this case.
+## Interactive demo
+
+Open [demo/index.html](demo/index.html) locally. The **Trimming** example loads first.
+
+Choose **Use maximum reply** to reduce the request from 1,024 tokens to 384 without removing any input. Reload **Trimming** to compare the alternative.
+
+<img src="assets/browser.png" alt="Check the request against two independent token limits." width="100%">
 
 ## Why ReserveWindowLab?
 
@@ -50,11 +61,13 @@ Open the [interactive demo](demo/index.html) locally and select **Trimming** to 
 - Reasoning leaves too little reply space.
 - The output cap binds before the context limit.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · window_shortfall" width="100%">
+## How it works
+
+Budget explicit input token counts, protocol overhead, mandatory reasoning/reply reserve and safety margin under a declared context window and output cap. Compare alternative scenarios without using tokenizer guesses or live provider rates.
 
 ## Quick start
 
-Open [demo/index.html](demo/index.html) locally in your browser. Select either fixture or edit the input.
+You can also open [demo/index.html](demo/index.html), choose any of the three examples or edit the JSON, then select **Analyze**.
 
 Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
 
@@ -70,11 +83,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 reservewindowlab examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="ReserveWindowLab terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Budget explicit input token counts, protocol overhead, mandatory reasoning/reply reserve and safety margin under a declared context window and output cap. Compare alternative scenarios without using tokenizer guesses or live provider rates.
+<img src="assets/demo.svg" alt="ReserveWindowLab terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -165,6 +174,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Assumes the declared context window counts input and generated tokens together. Provider-specific counting and hidden tokens must be handled by caller. No pricing or tokenization.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

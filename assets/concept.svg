@@ -1,39 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>ReserveWindowLab · A prompt fills the window.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">A prompt fills the window.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">window_shortfall</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">input_with_margin</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">4456</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="250.082" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">max_reply</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1792</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">window_shortfall</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1276</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">input_with_margin</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">7056</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">max_reply</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">624</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="137.893" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">Make room for a full reply</title>
+<desc id="desc">A 1,024-token reply is short by 640 tokens. Dropping the 800-token old block leaves 160 tokens free in the window.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#1b242b" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#f5f0e3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="32.90" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >Trimming an 800-token block frees enough space</text>
+<text x="1156.0" y="54.0" fill="#c1bfb7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >trimming.json</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#494f52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="45.00" y="113.00" width="15.00" height="15.00" rx="3" fill="#a3c8fe" stroke="none" stroke-width="1" />
+<text x="71.0" y="128.0" fill="#f5f0e3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="570" text-anchor="start" letter-spacing="0" xml:space="preserve" >Input + margin + overhead</text>
+<rect x="491.00" y="113.00" width="15.00" height="15.00" rx="3" fill="#c7e975" stroke="none" stroke-width="1" />
+<text x="517.0" y="128.0" fill="#f5f0e3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="570" text-anchor="start" letter-spacing="0" xml:space="preserve" >Reasoning</text>
+<rect x="763.00" y="113.00" width="15.00" height="15.00" rx="3" fill="#ff9d68" stroke="none" stroke-width="1" />
+<text x="789.0" y="128.0" fill="#f5f0e3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19.00" font-weight="570" text-anchor="start" letter-spacing="0" xml:space="preserve" >Reply</text>
+<text x="45.0" y="210.0" fill="#f5f0e3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >Before</text>
+<rect x="207.00" y="178.00" width="626.99" height="49.00" rx="3" fill="#a3c8fe" stroke="none" stroke-width="1" />
+<text x="521.5" y="210.0" fill="#1b242b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="650" text-anchor="middle" letter-spacing="0" xml:space="preserve" >3456</text>
+<rect x="835.99" y="178.00" width="44.59" height="49.00" rx="3" fill="#c7e975" stroke="none" stroke-width="1" />
+<text x="859.3" y="210.0" fill="#1b242b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.92" font-weight="650" text-anchor="middle" letter-spacing="0" xml:space="preserve" >256</text>
+<rect x="882.58" y="178.00" width="184.37" height="49.00" rx="3" fill="#ff9d68" stroke="none" stroke-width="1" />
+<text x="975.8" y="210.0" fill="#1b242b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="650" text-anchor="middle" letter-spacing="0" xml:space="preserve" >1024</text>
+<text x="1150.0" y="210.0" fill="#ff9d68" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="650" text-anchor="end" letter-spacing="0" xml:space="preserve" >−640</text>
+<text x="45.0" y="310.0" fill="#f5f0e3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >After</text>
+<rect x="207.00" y="278.00" width="481.39" height="49.00" rx="3" fill="#a3c8fe" stroke="none" stroke-width="1" />
+<text x="448.7" y="310.0" fill="#1b242b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="650" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2656</text>
+<rect x="690.39" y="278.00" width="44.59" height="49.00" rx="3" fill="#c7e975" stroke="none" stroke-width="1" />
+<text x="713.7" y="310.0" fill="#1b242b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="20.92" font-weight="650" text-anchor="middle" letter-spacing="0" xml:space="preserve" >256</text>
+<rect x="736.98" y="278.00" width="184.37" height="49.00" rx="3" fill="#ff9d68" stroke="none" stroke-width="1" />
+<text x="830.2" y="310.0" fill="#1b242b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="650" text-anchor="middle" letter-spacing="0" xml:space="preserve" >1024</text>
+<text x="1150.0" y="310.0" fill="#c7e975" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="650" text-anchor="end" letter-spacing="0" xml:space="preserve" >+160</text>
+<path d="M952.47 158.00 L952.47 344.00" fill="none" stroke="#f5f0e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="961.5" y="161.0" fill="#f5f0e3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="18.00" font-weight="560" text-anchor="start" letter-spacing="0" xml:space="preserve" >4096</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#f5f0e3" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#1b242b" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >Keep system and recent. The output cap still fits.</text>
+<text x="1154.0" y="413.0" fill="#1b242b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >drop_ids   [old]</text>
 </svg>
