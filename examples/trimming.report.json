@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "window": 4096,
+    "input_with_margin": 3456,
+    "max_reply": 384,
+    "requested_reply": 1024,
+    "window_shortfall": 640,
+    "output_cap_shortfall": 0,
+    "fits_after_trim": true
+  },
+  "details": {
+    "parts": [
+      {
+        "id": "system",
+        "tokens": 600
+      },
+      {
+        "id": "old",
+        "tokens": 800
+      },
+      {
+        "id": "recent",
+        "tokens": 1800
+      }
+    ],
+    "overhead": 128,
+    "margin": 128,
+    "reasoning_reserve": 256,
+    "available_generation": 640,
+    "output_cap": 2048,
+    "trim_plan": {
+      "drop_ids": [
+        "old"
+      ],
+      "freed_tokens": 800,
+      "remaining_shortfall": 0,
+      "fits": true
+    }
+  }
+}

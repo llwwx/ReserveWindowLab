@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="ReserveWindowLab · 上下文窗口、输出上限与推理/答复预算交互计算" width="100%">
 
-**上下文窗口、输出上限与推理/答复预算交互计算**
+**试算移除哪些上下文片段，才能保留所需回复长度。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,38 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+总窗口为 4,096 个词元，还差 640 个。最旧片段占 800 个，试算只移除它就能保留系统消息和近期历史。
+
+```bash
+python reservewindowlab.py examples/trimming.json --json
+```
+
+[输入](examples/trimming.json) → [完整报告](examples/trimming.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{
+  "window": 4096,
+  "input_with_margin": 3456,
+  "max_reply": 384,
+  "requested_reply": 1024,
+  "window_shortfall": 640,
+  "output_cap_shortfall": 0,
+  "fits_after_trim": true
+}
+```
+
+## 怎样判断裁剪是否可行
+
+在 `trim_order` 中按重要性从低到高列出可移除的 `input_parts` 编号。未列出的片段保留。试算跳过零长度片段，窗口足够即停止。重复或未知编号会触发输入错误。`details.trim_plan` 中的 `drop_ids` 列出建议移除的片段，同时给出释放量和剩余窗口缺口。
+
+原请求仍返回 REVIEW，`fits_after_trim` 仅表示试算结果。若推理预留与回复之和已超出 `output_cap`，删输入也无效，因此建议移除列表为空。工具不会修改消息，也不负责分词计数。
+
+在本地打开[交互示例](demo/index.html)，选择 **Trimming** 即可修改输入并重算。
 
 ## 为什么用 ReserveWindowLab
 

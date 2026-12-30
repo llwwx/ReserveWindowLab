@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Know whether a requested reply fits before starting streaming."""
 
 from __future__ import annotations
 
@@ -43,12 +43,45 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "ReserveWindowLab"
 TAGLINE = "Know whether a requested reply fits before starting streaming."
+
+
+def _trim_plan(order, parts, shortage, cap_shortage):
+    """Try whole parts in the caller's order without changing the requested budget."""
+    sizes = {part["id"]: part["tokens"] for part in parts}
+    if (
+        not isinstance(order, list)
+        or any(not isinstance(k, str) or k not in sizes for k in order)
+        or len(set(order)) != len(order)
+    ):
+        raise ValueError("trim_order must contain unique input part IDs")
+    removed = []
+    freed = 0
+    if not cap_shortage:
+        for key in order:
+            if freed >= shortage:
+                break
+            if sizes[key]:
+                removed.append(key)
+                freed += sizes[key]
+    return {
+        "drop_ids": removed,
+        "freed_tokens": freed,
+        "remaining_shortfall": max(0, shortage - freed),
+        "fits": not cap_shortage and freed >= shortage,
+    }
 
 
 def analyze(data, base_dir):
@@ -75,7 +108,7 @@ def analyze(data, base_dir):
     window_short = max(0, consumed + reason + reply - w)
     cap_short = max(0, reason + reply - cap)
     ok = window_short == 0 and cap_short == 0
-    return report(
+    result = report(
         ok,
         {
             "window": w,
@@ -94,6 +127,11 @@ def analyze(data, base_dir):
             "output_cap": cap,
         },
     )
+    if "trim_order" in data:
+        plan = _trim_plan(data["trim_order"], parts, window_short, cap_short)
+        result["details"]["trim_plan"] = plan
+        result["summary"]["fits_after_trim"] = plan["fits"]
+    return result
 
 
 def main(argv=None):
@@ -107,12 +145,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

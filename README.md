@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="ReserveWindowLab · Know whether a requested reply fits before starting streaming." width="100%">
 
-**Know whether a requested reply fits before starting streaming.**
+**Find which context blocks could be dropped to fit a requested reply.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,38 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+A 4,096-token request is short by 640 tokens. Mark the oldest 800-token block as expendable. Dropping it leaves the system message and recent history intact.
+
+```bash
+python reservewindowlab.py examples/trimming.json --json
+```
+
+[Input](examples/trimming.json) → [Full report](examples/trimming.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{
+  "window": 4096,
+  "input_with_margin": 3456,
+  "max_reply": 384,
+  "requested_reply": 1024,
+  "window_shortfall": 640,
+  "output_cap_shortfall": 0,
+  "fits_after_trim": true
+}
+```
+
+## Reading the proposed trim
+
+List removable `input_parts` IDs in `trim_order`, least important first. Unlisted parts stay protected. The plan skips zero-length blocks and stops when the window fits. Duplicate or unknown IDs are input errors. `details.trim_plan` shows the proposed `drop_ids`, freed tokens and any residual window shortfall.
+
+The original request still returns REVIEW. `fits_after_trim` is a simulation. If reasoning plus reply already exceeds `output_cap`, no input removal can fix it, so the drop list stays empty. The tool never edits a message or counts tokens itself.
+
+Open the [interactive demo](demo/index.html) locally and select **Trimming** to edit and rerun this case.
 
 ## Why ReserveWindowLab?
 
